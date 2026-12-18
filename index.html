@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flappy Blox: Vuelo en Lua</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🐤 Flappy Blox: Vuelo en Lua 🧱</h1>
+    <p class="subtitle">Haz <strong>CLIC</strong> o presiona <strong>ESPACIO / ⬆️</strong> para volar entre las torres</p>
+
+    <div class="hud">
+        <div class="hud-item">⭐ Puntos: <span id="scoreDisplay">0</span></div>
+        <div class="hud-item">❤️ Vidas: <span id="livesDisplay">3</span></div>
+        <div class="hud-item">🏆 Récord: <span id="bestDisplay">0</span></div>
+    </div>
+
+    <div class="canvas-wrapper" id="gameWrapper">
+        <canvas id="gameCanvas" width="420" height="540"></canvas>
+    </div>
+
+    <div class="controls-bar">
+        <button class="flap-btn" onclick="flap()">🪽 IMPULSAR (Espacio)</button>
+        <button class="reset-btn" onclick="initGame()">🔄 Reiniciar</button>
+    </div>
+
+    <!-- Modal de Pregunta al chocar -->
+    <div class="modal-overlay" id="quizModal">
+        <div class="modal-box">
+            <div class="modal-badge">💥 ¡Chocaste con una torre!</div>
+            <div class="modal-title" id="modalTopic">Checkpoint de Lua</div>
+            <p id="questionText"></p>
+            <div class="code-snippet" id="codeSnippet"></div>
+            <div class="options-container" id="optionsContainer"></div>
+            <div class="feedback" id="feedbackText"></div>
+        </div>
+    </div>
+
+    <!-- Modal de Game Over -->
+    <div class="modal-overlay" id="endModal">
+        <div class="modal-box">
+            <div class="end-emoji">🐤 💥</div>
+            <h2>¡FIN DEL VUELO!</h2>
+            <p id="endMessage"></p>
+            <button class="reset-btn" onclick="initGame()">🎮 Volar de Nuevo</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
